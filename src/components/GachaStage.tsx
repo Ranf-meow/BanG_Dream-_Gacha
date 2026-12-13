@@ -40,6 +40,7 @@ interface GachaStageProps {
   onOpenPack: () => void;
   onClearPullView: () => void;
   onToggleEffects: () => void;
+  onPreviewMiracle: () => void;
   onClaimBonusPacks: () => void;
   onClaimDailyMission: (mission: DailyMissionDef) => void;
   onSelectCard: (card: WikiCard) => void;
@@ -57,6 +58,7 @@ export const GachaStage: React.FC<GachaStageProps> = ({
   onOpenPack,
   onClearPullView,
   onToggleEffects,
+  onPreviewMiracle,
   onClaimBonusPacks,
   onClaimDailyMission,
   onSelectCard,
@@ -259,13 +261,28 @@ export const GachaStage: React.FC<GachaStageProps> = ({
   return (
     <div className="gacha-stage">
       <div className="gacha-top-strip">
-        <button
-          className={`effect-toggle ${playerState.effectsEnabled ? 'on' : ''}`}
-          onClick={onToggleEffects}
-        >
-          <Zap size={14} />
-          特效強化模式：{playerState.effectsEnabled ? 'ON' : 'OFF'}
-        </button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+          <button
+            className={`effect-toggle ${playerState.effectsEnabled ? 'on' : ''}`}
+            onClick={onToggleEffects}
+          >
+            <Zap size={14} />
+            特效強化模式：{playerState.effectsEnabled ? 'ON' : 'OFF'}
+          </button>
+          <button
+            className="effect-toggle on"
+            style={{
+              borderColor: 'rgba(232, 121, 249, 0.55)',
+              color: '#f0abfc',
+              background: 'rgba(192, 132, 252, 0.12)',
+            }}
+            onClick={onPreviewMiracle}
+            title="試看抽到最稀有 LR 時的專屬四階段 MIRACLE 電影演出"
+          >
+            <Sparkles size={14} />
+            預覽 LR 演出
+          </button>
+        </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>

@@ -65,6 +65,7 @@ import { ExchangeView } from './components/ExchangeView';
 import { QuizView } from './components/QuizView';
 import { CardDetailModal } from './components/CardDetailModal';
 import { PackOpeningOverlay } from './components/PackOpeningOverlay';
+import { MiracleRevealOverlay } from './components/MiracleRevealOverlay';
 import { PoolManagerModal } from './components/PoolManagerModal';
 import { GuideModal } from './components/GuideModal';
 import { TrophiesModal } from './components/TrophiesModal';
@@ -98,6 +99,9 @@ export const App: React.FC = () => {
   } | null>(null);
 
   const [detailCard, setDetailCard] = useState<WikiCard | null>(null);
+  const [previewMiracleCard, setPreviewMiracleCard] = useState<WikiCard | null>(
+    null
+  );
   const [poolModalOpen, setPoolModalOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [trophiesOpen, setTrophiesOpen] = useState(false);
@@ -328,6 +332,15 @@ export const App: React.FC = () => {
       return null;
     });
   }, []);
+
+  const handlePreviewMiracle = useCallback(() => {
+    const lrPool = allCards.filter((c) => c.rarity === 'LR');
+    const pick =
+      lrPool.length > 0
+        ? lrPool[Math.floor(Math.random() * lrPool.length)]
+        : allCards[0];
+    if (pick) setPreviewMiracleCard(pick);
+  }, [allCards]);
 
   const handleToggleEffects = useCallback(() => {
     setPlayerState((prev) => {
@@ -840,6 +853,7 @@ export const App: React.FC = () => {
             onOpenPack={handleOpenPack}
             onClearPullView={() => setLastPull(null)}
             onToggleEffects={handleToggleEffects}
+            onPreviewMiracle={handlePreviewMiracle}
             onClaimBonusPacks={handleClaimBonusPacks}
             onClaimDailyMission={handleClaimDailyMission}
             onSelectCard={setDetailCard}
@@ -891,11 +905,27 @@ export const App: React.FC = () => {
         BanG Dream! WikiGacha（非官方同人自製專案） · 12 團完整收錄 · 資料儲存於本地 IndexedDB
       </footer>
 
-      {pendingRitual && (
-        <PackOpeningOverlay
-          highestRarity={pendingRitual.highestRarity}
-          packType={pendingRitual.packType}
-          onFinish={handleFinishRitual}
+      {pendingRitual &&
+        (pendingRitual.highestRarity === 'LR' ? (
+          <MiracleRevealOverlay
+            card={
+              pendingRitual.items.find((i) => i.card.rarity === 'LR')?.card ??
+              pendingRitual.items[pendingRitual.items.length - 1].card
+            }
+            onFinish={handleFinishRitual}
+          />
+        ) : (
+          <PackOpeningOverlay
+            highestRarity={pendingRitual.highestRarity}
+            packType={pendingRitual.packType}
+            onFinish={handleFinishRitual}
+          />
+        ))}
+
+      {previewMiracleCard && (
+        <MiracleRevealOverlay
+          card={previewMiracleCard}
+          onFinish={() => setPreviewMiracleCard(null)}
         />
       )}
 

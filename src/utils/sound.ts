@@ -134,3 +134,62 @@ export function playVictorySound(): void {
     playTone(f, 0.34, { type: 'triangle', gain: 0.08, delay: i * 0.09 })
   );
 }
+
+// ==================== MIRACLE (LR) CINEMATIC SFX ====================
+export function playMiracleChargeSound(): void {
+  // 4 ascending harmonic swells matching violet -> pink -> gold -> mint charge
+  const steps = [
+    { t: 0.45, freqs: [261.63, 392.0] },
+    { t: 1.0, freqs: [329.63, 493.88] },
+    { t: 1.55, freqs: [392.0, 587.33, 783.99] },
+    { t: 2.1, freqs: [523.25, 659.25, 1046.5] },
+  ];
+  for (const step of steps) {
+    for (const f of step.freqs) {
+      playTone(f, 0.52, {
+        type: 'sine',
+        gain: 0.055,
+        delay: step.t,
+        slideTo: f * 1.04,
+      });
+    }
+  }
+}
+
+export function playMiracleShatterSound(): void {
+  // Deep impact boom + crystalline prism shard chimes
+  playTone(130, 0.48, { type: 'triangle', gain: 0.12, slideTo: 42 });
+  const shards = [1174.66, 1396.91, 1760.0, 2093.0, 2637.02];
+  shards.forEach((f, idx) => {
+    playTone(f, 0.36, {
+      type: 'sine',
+      gain: 0.055,
+      delay: 0.02 + idx * 0.035,
+      slideTo: f * 1.08,
+    });
+  });
+}
+
+export function playMiracleQuoteTick(): void {
+  playTone(1046.5, 0.07, { type: 'sine', gain: 0.022 });
+}
+
+export function playMiracleAwakenFanfare(): void {
+  // Burst impact + luminous major-9th idol fanfare
+  playTone(146.83, 0.55, { type: 'triangle', gain: 0.11, slideTo: 65 });
+  const chord = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+  chord.forEach((f, idx) => {
+    playTone(f, 0.85, {
+      type: 'sine',
+      gain: 0.068,
+      delay: 0.04 + idx * 0.06,
+    });
+  });
+}
+
+export function playMiracleStarStamp(index: number): void {
+  const scale = [783.99, 880.0, 987.77, 1174.66, 1567.98];
+  const f = scale[index % scale.length];
+  playTone(f, 0.32, { type: 'triangle', gain: 0.075 });
+  playTone(f * 2, 0.28, { type: 'sine', gain: 0.04, delay: 0.03 });
+}
